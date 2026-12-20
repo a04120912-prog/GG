@@ -7,6 +7,7 @@ import {
   Radar, RadarChart, PolarGrid, PolarAngleAxis
 } from 'recharts';
 import './App.css';
+import TeamBuilder from './teambuilder/TeamBuilder';
 
 const SEASON2_START = '2026-07-01';
 const SEASON3_START = '2026-09-27';
@@ -1898,6 +1899,7 @@ function App() {
     { id: 'h2h', icon: '🆚', label: '상대 전적' },
     { id: 'duo', icon: '🤝', label: '듀오 승률' },
     { id: 'leaderboard', icon: '🏆', label: '리더보드' },
+    { id: 'team', icon: '👥', label: '팀 짜기' },
   ];
 
   const seasonTabs = [
@@ -2157,6 +2159,10 @@ function App() {
             <Leaderboard allStats={seasonStats} matches={seasonMatches} isMobile={isMobile} />
           </section>
         )}
+
+        {mainTab === 'team' && (
+          <TeamBuilder allStats={allStats} seasonStats={seasonStats} isMobile={isMobile} />
+        )}
       </div>
 
       {isMobile && (
@@ -2165,7 +2171,7 @@ function App() {
             <button key={tab.id} onClick={() => setMainTab(tab.id)} style={{ flex: 1, padding: '10px 4px 8px', border: 'none', backgroundColor: 'transparent', color: mainTab === tab.id ? '#60a5fa' : '#4b5563', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px', transition: '0.15s' }}>
               <span style={{ fontSize: '20px' }}>{tab.icon}</span>
               <span style={{ fontSize: '9px', fontWeight: mainTab === tab.id ? '700' : '500', whiteSpace: 'nowrap' }}>
-                {tab.id === 'player' ? '개인' : tab.id === 'search' ? '전적' : tab.id === 'champion' ? '챔피언' : tab.id === 'h2h' ? '상대' : tab.id === 'duo' ? '듀오' : '리더보드'}
+                {tab.id === 'player' ? '개인' : tab.id === 'search' ? '전적' : tab.id === 'champion' ? '챔피언' : tab.id === 'h2h' ? '상대' : tab.id === 'duo' ? '듀오' : tab.id === 'team' ? '팀 짜기' : '리더보드'}
               </span>
               {mainTab === tab.id && <div style={{ width: '4px', height: '4px', borderRadius: '50%', backgroundColor: '#3b82f6' }} />}
             </button>
